@@ -1,0 +1,1225 @@
+<!DOCTYPE html>  
+<html class="light" lang="en">
+<head>  
+<meta charset="utf-8"/>  
+<meta content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" name="viewport"/>  
+<title>Tanya Kesharwani | Elite Health Coach & Nutrition Specialist</title>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%2314B478'%3E%3Cpath d='M17,8C8,10 5.9,16.17 3.82,21.34L5.71,22L6.66,19.7C7.14,19.87 7.64,20 8,20C19,20 22,3 22,3C21,5 14,5.25 9,6.25C4,7.25 2,11.5 2,13.5C2,15.5 3.75,17.25 3.75,17.25C7,8 17,8 17,8Z'/%3E%3C/svg%3E">
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>  
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Playfair+Display:wght@700;900&display=swap" rel="stylesheet"/>  
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>  
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<script>
+    tailwind.config = {
+        darkMode: "class",
+        theme: {
+            extend: {
+                colors: {
+                    primary: "#1ED28A",        
+                    brand: "#14B478",          
+                    "brand-dark": "#109664",   
+                    "background-light": "#F3F7F5",  
+                    "background-dark": "#0E2A1F",  
+                    "text-primary": "#0E2A1F",  
+                    "ios-blue": "#007aff",
+                },
+                borderRadius: {
+                    "ios": "2.5rem",
+                },
+                animation: {
+                    'bounce-slow': 'bounce 3s infinite',
+                    'fade-in': 'fadeIn 0.3s ease-out forwards',
+                },
+                keyframes: {
+                    fadeIn: {
+                        '0%': { opacity: '0' },
+                        '100%': { opacity: '1' },
+                    }
+                }
+            },
+        },
+    }
+</script>
+
+<style>
+/* --- LOADER STYLES --- */
+#loading-screen {
+    position: fixed; top: 0; left: 0; width: 100vw; height: 100vh;
+    display: flex; justify-content: center; align-items: center;
+    background: radial-gradient(circle at 50% 30%, #ecfdf5 0%, #ffffff 100%);
+    z-index: 9999; transition: opacity 0.5s ease-out, visibility 0.5s;
+}
+#loading-screen.fade-out { opacity: 0; visibility: hidden; pointer-events: none; }
+.loader-container-inner { display: flex; flex-direction: column; align-items: center; text-align: center; }
+.loader-wrapper { position: relative; width: 120px; height: 120px; display: flex; justify-content: center; align-items: center; margin-bottom: 30px; }
+.pulse-ring { position: absolute; width: 100%; height: 100%; border-radius: 50%; border: 1px solid rgba(30, 210, 138, 0.3); opacity: 0; z-index: 0; }
+.pulsing .pulse-ring { animation: pulse-animation 1.5s infinite ease-out; }
+.pulsing .pulse-ring:nth-child(2) { animation-delay: 0.4s; }
+@keyframes pulse-animation { 0% { transform: scale(0.9); opacity: 0.6; } 100% { transform: scale(1.6); opacity: 0; } }
+.progress-svg { position: absolute; width: 120px; height: 120px; transform: rotate(-90deg); z-index: 2; }
+.loader-circle { fill: none; stroke-width: 6; stroke-linecap: round; }
+.bg-ring { stroke: rgba(20, 180, 120, 0.1); }
+.progress-ring { stroke: #14B478; stroke-dasharray: 339.29; stroke-dashoffset: 339.29; transition: stroke-dashoffset 0.1s linear; }
+.inner-circle { width: 90px; height: 90px; background: linear-gradient(135deg, #1ED28A, #109664); border-radius: 50%; display: flex; justify-content: center; align-items: center; z-index: 3; box-shadow: 0 10px 25px rgba(20, 180, 120, 0.4); transition: transform 0.3s; }
+.eco-icon { width: 40px; height: 40px; fill: white; filter: drop-shadow(0 2px 4px rgba(0,0,0,0.1)); }
+.pop { animation: pop-scale 0.4s forwards; }
+@keyframes pop-scale { 0% { transform: scale(1); } 50% { transform: scale(1.2); } 100% { transform: scale(0); opacity: 0; } }
+.text-content { z-index: 10; height: 80px; font-family: -apple-system, BlinkMacSystemFont, sans-serif; }
+.loader-title { color: #0E2A1F; font-size: 22px; font-weight: 700; margin-bottom: 8px; transition: opacity 0.5s; letter-spacing: -0.5px; }
+.loader-subtitle { color: #109664; font-size: 15px; font-weight: 400; transition: opacity 0.5s; line-height: 1.5; opacity: 0.8; }
+.fade-in-text { animation: fadeInText 0.5s forwards; }
+@keyframes fadeInText { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+.confetti-container { position: absolute; top: 60px; left: 50%; width: 0; height: 0; pointer-events: none; z-index: 1; }
+.particle { position: absolute; width: 5px; height: 12px; background: #14B478; border-radius: 4px; top: 0; left: 0; opacity: 0; }
+
+/* --- MAIN SITE VISIBILITY --- */
+#website-content { opacity: 0; transition: opacity 1s ease-in-out; }
+#website-content.visible { opacity: 1; }
+
+/* --- GLOBAL --- */
+html, body {
+    overflow-x: hidden;
+    -webkit-tap-highlight-color: transparent;
+    font-family: 'Inter', sans-serif;
+    background-color: #F3F7F5;
+    background-image: radial-gradient(at 0% 0%, hsla(156, 65%, 90%, 1) 0, transparent 50%), radial-gradient(at 50% 50%, hsla(160, 50%, 94%, 1) 0, transparent 50%), radial-gradient(at 100% 100%, hsla(156, 65%, 90%, 1) 0, transparent 50%);
+    background-attachment: fixed;
+}
+</style>
+
+<style type="text/tailwindcss">
+.glass-badge { 
+    @apply flex items-center gap-4 whitespace-nowrap; /* Forces the box to stay on one line */
+    width: max-content; /* Ensures the card grows to fit the text */
+}
+
+    @layer components {
+        .ios-glass { background: rgba(255, 255, 255, 0.65); backdrop-filter: blur(40px) saturate(180%); -webkit-backdrop-filter: blur(40px) saturate(180%); border: 1px solid rgba(255, 255, 255, 0.4); border-top: 1px solid rgba(255, 255, 255, 0.7); box-shadow: 0 30px 60px -12px rgba(0, 0, 0, 0.08), inset 0 0 0 1px rgba(255, 255, 255, 0.2); }
+        .icon-glow { text-shadow: 0 0 10px rgba(20, 180, 120, 0.4), 0 0 20px rgba(20, 180, 120, 0.2); }
+        .form-input { @apply w-full h-12 rounded-xl border border-slate-200 px-4 text-sm font-medium text-[#0E2A1F] bg-white outline-none focus:border-emerald-500 focus:ring-1 focus:ring-emerald-500 transition-all placeholder:text-slate-400; }
+        .form-label { @apply block text-xs font-bold text-[#0E2A1F]/80 mb-1.5 ml-1 uppercase tracking-wide; }
+        .method-step { opacity: 0; transform: translateY(40px); transition: all 0.8s cubic-bezier(0.16, 1, 0.3, 1); }
+        .method-step.visible { opacity: 1; transform: translateY(0); }
+        .island { background: linear-gradient(180deg, rgba(20, 190, 135, 0.92), rgba(16, 165, 115, 0.92)); box-shadow: 0 22px 55px rgba(0,0,0,0.26), 0 8px 24px rgba(0,0,0,0.14), inset 0 1px 0 rgba(255,255,255,0.35); backdrop-filter: saturate(110%); }  
+        .island-icon { width: 42px; height: 42px; border-radius: 9999px; background: rgba(255,255,255,0.18); display: flex; align-items: center; justify-content: center; color: white; transition: background 0.25s ease, transform 0.2s ease; }  
+        .island-pill { height: 42px; padding: 0 16px; border-radius: 9999px; display: flex; align-items: center; gap: 8px; color: white; font-size: 14px; font-weight: 600; background: rgba(255,255,255,0.18); transition: all 0.25s ease; }  
+        .island-pill.active { background: rgba(255,255,255,0.35); box-shadow: inset 0 1px 0 rgba(255,255,255,0.4); }
+        .video-review-divider { display: flex; justify-content: center; margin: 100px 0 80px; }
+        .video-review-pill { padding: 8px 18px; border-radius: 999px; background: rgba(255,255,255,0.7); backdrop-filter: blur(18px) saturate(160%); border: 1px solid rgba(20,180,120,0.35); font-size: 11px; font-weight: 800; letter-spacing: 0.28em; text-transform: uppercase; color: #0F766E; box-shadow: 0 0 0 1px rgba(255,255,255,0.6), 0 0 18px rgba(20,180,120,0.35), inset 0 1px 0 rgba(255,255,255,0.7); }
+        .image-fade-wrap { position: relative; }  
+        .image-fade-wrap::after { content: ""; position: absolute; inset: 0; pointer-events: none; background: linear-gradient(to bottom, rgba(243, 247, 245, 0) 78%, rgba(243, 247, 245, 0.35) 90%, rgba(243, 247, 245, 0.7) 100%); }
+        @media (max-width: 640px) { .image-fade-wrap::after { background: linear-gradient(to bottom, rgba(243, 247, 245, 0) 45%, rgba(243, 247, 245, 0.7) 75%, rgba(243, 247, 245, 1) 100%); } }
+        .hero-gradient { background: radial-gradient(circle at 70% 50%, rgba(20, 180, 120, 0.18) 0%, transparent 55%); }  
+        @keyframes heartFloat { 0% { transform: translateY(0); } 50% { transform: translateY(-18px); } 100% { transform: translateY(0); } }  
+        .heart-float { animation: heartFloat 3.2s ease-in-out infinite; }
+        @keyframes avatarWave { 0% { transform: translateY(0); } 50% { transform: translateY(-5px); } 100% { transform: translateY(0); } }  
+        .glass-avatar { position: relative; border: 1px solid rgba(255,255,255,0.45); background-blend-mode: overlay; backdrop-filter: blur(10px) saturate(140%); box-shadow: 0 6px 14px rgba(0,0,0,0.18), inset 0 1px 0 rgba(255,255,255,0.45); animation: avatarWave 3.6s ease-in-out infinite; }
+        .glass-avatar::after { content: ""; position: absolute; inset: 0; border-radius: inherit; background: linear-gradient(to bottom, rgba(255,255,255,0.45), rgba(255,255,255,0.05) 55%, transparent); pointer-events: none; } 
+        .trust-glow { color: #109664; text-shadow: 0 0 4px rgba(30, 210, 138, 0.35), 0 0 10px rgba(30, 210, 138, 0.22); font-weight: 700; letter-spacing: 0.01em; }
+        .glass-badge { background: rgba(255,255,255,0.78); backdrop-filter: blur(10px); border: 1px solid rgba(20,180,120,0.18); }
+        @keyframes floatSm { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-6px); } }
+        .float-sm { animation: floatSm 4s ease-in-out infinite; }
+        .ce-section { font-family: 'Poppins', sans-serif; background: linear-gradient(180deg, #F3F7F5 0%, #d1fae5 50%, #F3F7F5 100%); padding: 80px 20px; width: 100%; display: flex; justify-content: center; box-sizing: border-box; }
+        .ce-wrapper { display: flex; align-items: center; justify-content: center; gap: 50px; width: 100%; max-width: 1200px; flex-wrap: wrap; }
+        .ce-info-panel { flex: 1; max-width: 500px; display: flex; flex-direction: column; gap: 25px; }
+        .ce-image-panel { flex: 1.4; display: flex; flex-direction: column; align-items: center; }
+        .ce-title { font-size: 42px; line-height: 1.1; font-weight: 700; color: #115e59; margin: 0 0 10px 0; }
+        .ce-text-highlight { color: #14b8a6; }
+        .ce-subtitle { font-size: 16px; color: #5f807e; line-height: 1.6; margin: 0; }
+        .ce-widget-card { border-radius: 20px; padding: 24px; box-shadow: 0 15px 35px rgba(17, 94, 89, 0.08); border: 1px solid #ccfbf1; display: flex; flex-direction: column; gap: 15px; width: 100%; }
+        .ce-widget-header { display: flex; align-items: center; gap: 15px; }
+        .ce-icon-box { width: 48px; height: 48px; background-color: #e0f2fe; border-radius: 12px; display: flex; align-items: center; justify-content: center; font-size: 24px; color: #14B478; }
+        .ce-tags-row { display: flex; gap: 10px; }
+        .ce-tag { background-color: #14b8a6; color: white; padding: 4px 12px; border-radius: 6px; font-size: 11px; font-weight: 600; }
+        .ce-tag.blue { background-color: #e0f2fe; color: #0369a1; }
+        .ce-badges-container { display: flex; gap: 15px; flex-wrap: wrap; margin-top: 20px; }
+        .ce-badge { background: rgba(255, 255, 255, 0.8); padding: 10px 18px; border-radius: 30px; display: flex; align-items: center; gap: 8px; font-size: 13px; font-weight: 600; color: #134e4a; border: 1px solid #ffffff; box-shadow: 0 4px 12px rgba(0,0,0,0.05); }
+        .ce-dot { width: 8px; height: 8px; background: #14b8a6; border-radius: 50%; }
+        .ce-image-box { position: relative; width: 100%; aspect-ratio: 16 / 9; background-color: #fff; border-radius: 24px; overflow: hidden; box-shadow: 0 0 0 8px rgba(255, 255, 255, 0.6), 0 20px 40px -10px rgba(17, 94, 89, 0.15); }
+        .ce-features { margin-top: 20px; display: flex; gap: 10px; flex-wrap: wrap; justify-content: center; }
+        .ce-feature-pill { background: rgba(255, 255, 255, 0.5); border: 1px solid #ccfbf1; color: #0f766e; padding: 8px 16px; border-radius: 20px; font-size: 12px; font-weight: 600; }
+        @media (max-width: 900px) {
+            .ce-wrapper { display: flex; flex-direction: column; gap: 20px; }
+            .ce-info-panel, .ce-image-panel { display: contents; }
+            .header-group { order: 1; text-align: center; margin-bottom: 10px; }
+            .ce-image-box { order: 2; width: 100%; margin: 10px 0; }
+            .ce-widget-card { order: 3; }
+            .ce-badges-container { order: 4; justify-content: center; }
+            .ce-features { order: 5; }
+        }
+        .outcomes-section { position: relative; background: linear-gradient(180deg, #F3F7F5 0%, #ccfbf1 35%, #e9fbf6 55%, #f3f7f5 100%); }
+        .outcomes-header { text-align: center; max-width: 1200px; margin: 0 auto 48px; padding: 0 20px; }
+        .pill-eyebrow { display: inline-flex; align-items: center; gap: 8px; padding: 8px 18px; border-radius: 999px; background: rgba(20, 180, 120, 0.14); border: 1px solid rgba(20, 180, 120, 0.35); font-size: 11px; font-weight: 700; letter-spacing: 0.28em; text-transform: uppercase; color: #0F766E; margin-bottom: 14px; }
+        .outcomes-title { font-size: 40px; font-weight: 800; color: #0E2A1F; margin-top: 8px; background: linear-gradient(to bottom, #0E2A1F 0%, #134E4A 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+        
+        /* UPDATED MARQUEE FOR MANUAL SCROLL */
+        .marquee { 
+            width: 100%; 
+            overflow-x: auto; 
+            overflow-y: hidden;
+            -webkit-overflow-scrolling: touch;
+            scrollbar-width: none; 
+            cursor: grab;
+            mask-image: linear-gradient(to right, transparent, black 10%, black 90%, transparent); 
+        }
+        .marquee::-webkit-scrollbar { display: none; }
+        .marquee:active { cursor: grabbing; }
+        .marquee-track { display: flex; gap: 28px; width: max-content; animation: marquee 40s linear infinite; }
+        .marquee:hover .marquee-track { animation-play-state: paused; }
+        @keyframes marquee { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+        
+        .outcome-card { width: 280px; flex-shrink: 0; background: rgba(255,255,255,0.75); backdrop-filter: blur(18px) saturate(150%); border-radius: 26px; padding: 16px; box-shadow: 0 20px 40px rgba(0,0,0,0.06), inset 0 1px 0 rgba(255,255,255,0.6); border: 1px solid rgba(255, 255, 255, 0.55); }
+        .outcome-card img { width: 100%; height: 220px; object-fit: cover; border-radius: 18px; }
+        .pill { display: inline-block; margin-top: 12px; padding: 6px 14px; font-size: 12px; font-weight: 700; color: #0F766E; background: rgba(20,180,120,0.15); border-radius: 999px; }
+        .stars { color: #14B478; font-size: 13px; margin-top: 10px; }
+        .quote { font-size: 14px; color: #3F5F55; margin: 10px 0; }
+        .author { font-size: 12px; font-weight: 600; color: #0E2A1F; }
+        .video-cards-wrap { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 28px; max-width: 1200px; margin: 0 auto; padding: 0 20px; }
+        .video-card { background: rgba(255,255,255,0.75); backdrop-filter: blur(22px) saturate(160%); border-radius: 28px; overflow: hidden; border: 1px solid rgba(255,255,255,0.6); box-shadow: 0 25px 60px rgba(0,0,0,0.08), inset 0 1px 0 rgba(255,255,255,0.7); }
+        .video-thumb { position: relative; height: 220px; overflow: hidden; }
+        .video-thumb img { width: 100%; height: 100%; object-fit: cover; }
+        .play-btn { position: absolute; inset: 0; margin: auto; width: 68px; height: 68px; border-radius: 50%; background: rgba(20,180,120,0.95); backdrop-filter: blur(8px); box-shadow: 0 0 0 10px rgba(20,180,120,0.15), 0 0 40px rgba(20,180,120,0.55); mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='white' d='M8 5v14l11-7z'/%3E%3C/svg%3E") center / 40% no-repeat; }
+        .video-pill { position: absolute; top: 14px; left: 14px; padding: 6px 14px; font-size: 11px; font-weight: 700; color: #0F766E; background: rgba(255,255,255,0.85); border-radius: 999px; box-shadow: 0 6px 18px rgba(0,0,0,0.1); }
+        .video-content { padding: 20px; }
+        .video-content h3 { font-size: 20px; font-weight: 800; margin-bottom: 6px; }
+        .video-content p { font-size: 14px; color: #4b6b63; }
+        .video-progress { margin-top: 14px; display: flex; align-items: center; gap: 12px; }
+        .video-progress .bar { flex: 1; height: 6px; background: rgba(0,0,0,0.08); border-radius: 999px; overflow: hidden; }
+        .video-progress .bar span { display: block; height: 100%; background: linear-gradient(90deg, #14B478, #34d399); }
+        .video-progress .percent { font-size: 12px; font-weight: 700; color: #14B478; }
+        @media (max-width: 768px) {
+            .video-cards-wrap { padding: 0 16px; grid-template-columns: 1fr; }
+            .video-card { max-width: 100%; margin: 0 auto; }
+            .outcomes-title { font-size: 32px; line-height: 1.15; }
+        }
+        /* Modal Overlay */
+        .modal-overlay { transition: opacity 0.3s ease; }
+        .modal-overlay.hidden { opacity: 0; pointer-events: none; }
+        .modal-overlay:not(.hidden) { opacity: 1; pointer-events: auto; }
+    }
+</style>
+</head>  
+
+<body class="bg-background-light text-text-primary antialiased">  
+<div id="mobile-menu" class="modal-overlay hidden fixed inset-0 z-[100] flex justify-center items-start pt-28 px-4">
+    <div class="absolute inset-0 bg-black/40 backdrop-blur-md" onclick="closeModals()"></div>
+    
+    <div class="island relative w-full max-w-sm rounded-[2rem] p-6 shadow-2xl animate-fade-in border border-white/20 flex flex-col gap-4">
+        <div class="flex items-center justify-between pl-1 border-b border-white/10 pb-4">
+            <span class="text-white font-bold text-lg tracking-wide flex items-center gap-2">
+                <span class="material-symbols-outlined">eco</span> Menu
+            </span>
+            <button onclick="closeModals()" class="w-8 h-8 rounded-full bg-white/20 flex items-center justify-center text-white hover:bg-white/30 transition-colors">
+                <span class="material-symbols-outlined text-sm">close</span>
+            </button>
+        </div>
+        <div class="flex flex-col gap-4 py-2">
+            <a href="#about" onclick="closeModals()" class="px-3 text-sm font-semibold text-white/90 hover:text-white transition-colors whitespace-nowrap">About Coach</a>
+            <a href="#awards" onclick="closeModals()" class="px-3 text-sm font-semibold text-white/90 hover:text-white transition-colors whitespace-nowrap">Awards</a>
+            <a href="#transformations" onclick="closeModals()" class="px-3 text-sm font-semibold text-white/90 hover:text-white transition-colors whitespace-nowrap">Transformations</a>
+            <a href="#process" onclick="closeModals()" class="px-3 text-sm font-semibold text-white/90 hover:text-white transition-colors whitespace-nowrap">Process</a>
+            <a href="#faqs" onclick="closeModals()" class="px-3 text-sm font-semibold text-white/90 hover:text-white transition-colors whitespace-nowrap">FAQs</a>
+        <a href="#kullu" onclick="closeModals()" class="mt-2 island-pill w-full justify-center bg-white/20 hover:bg-white/30">Book a Session</a>   </div>
+    </div>
+</div>
+
+
+<div id="loading-screen">
+    <div class="loader-container-inner">
+        <div class="loader-wrapper" id="loaderWrapper">
+            <div class="pulse-ring"></div>
+            <div class="pulse-ring"></div>
+            <svg class="progress-svg" viewBox="0 0 120 120">
+                <circle class="loader-circle bg-ring" cx="60" cy="60" r="54"></circle>
+                <circle class="loader-circle progress-ring" id="progressRing" cx="60" cy="60" r="54"></circle>
+            </svg>
+            <div class="inner-circle" id="innerCircle">
+                <svg class="eco-icon" viewBox="0 0 24 24">
+                    <path d="M17,8C8,10 5.9,16.17 3.82,21.34L5.71,22L6.66,19.7C7.14,19.87 7.64,20 8,20C19,20 22,3 22,3C21,5 14,5.25 9,6.25C4,7.25 2,11.5 2,13.5C2,15.5 3.75,17.25 3.75,17.25C7,8 17,8 17,8Z"/>
+                </svg>
+            </div>
+            <div class="confetti-container" id="confettiContainer"></div>
+        </div>
+        <div class="text-content">
+            <h1 id="mainTitle" class="loader-title">Analyzing your lifestyle...</h1>
+            <p id="subTitle" class="loader-subtitle">Tanya is curating a personalized<br>wellness plan just for you.</p>
+        </div>
+    </div>
+</div>
+
+<div id="website-content">
+<nav class="fixed top-6 left-1/2 -translate-x-1/2 z-50">  
+  <div class="island flex items-center gap-2 px-3 py-2 rounded-full">  
+    <button class="island-pill flex-nowrap whitespace-nowrap min-w-max"><span class="material-symbols-outlined">eco</span><span>Tanya FitCoach</span></button>  
+    <div class="w-px h-6 bg-white/30 mx-1"></div>
+    
+    <div class="hidden md:flex items-center gap-1">
+        <a href="#about" class="px-3 text-sm font-semibold text-white/90 hover:text-white transition-colors whitespace-nowrap">About Coach</a>
+        <a href="#awards" class="px-3 text-sm font-semibold text-white/90 hover:text-white transition-colors whitespace-nowrap">Awards</a>
+      
+  <a href="#transformations" class="px-3 text-sm font-semibold text-white/90 hover:text-white transition-colors whitespace-nowrap">Transformations</a>
+    <a href="#process" class="px-3 text-sm font-semibold text-white/90 hover:text-white transition-colors whitespace-nowrap">Process</a>
+   <a href="#faqs" class="px-3 text-sm font-semibold text-white/90 hover:text-white transition-colors whitespace-nowrap">FAQs</a>
+   
+    <a href="#kullu" class="island-pill flex-nowrap whitespace-nowrap min-w-max ml-1"><span>Book a Session</span></a></div>
+
+    <button onclick="openMobileMenu()" class="island-pill flex-nowrap whitespace-nowrap min-w-max md:hidden"><span class="material-symbols-outlined">menu</span><span>Menu</span></button>  
+  </div>  
+</nav>
+
+
+
+<main class="pt-20">  
+
+<section class="relative min-h-[90vh] flex items-center overflow-hidden hero-gradient">  
+<div class="max-w-7xl mx-auto px-6 grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-24 items-center w-full py-12 lg:py-32">  
+    <div class="flex flex-col gap-8 z-10 lg:pr-12">  
+        <div class="inline-flex items-center gap-2 bg-primary/10 border border-primary/20 px-3 py-1 rounded-full w-fit">  
+            <span class="material-symbols-outlined text-xs text-primary fill-1">verified</span>  
+            <span class="text-[10px] font-bold tracking-widest uppercase text-primary">REAL RESULTS, REAL LIFESTYLES</span>  
+        </div>  
+                <h1 class="relative font-['Poppins'] italic text-5xl md:text-7xl lg:text-8xl font-bold leading-[1.05] text-background-dark dark:text-white">  
+            Real Health<br />  
+            <span class="relative inline-block text-primary pr-[9rem] md:pr-[14rem]">Results 
+                <img src="https://i.ibb.co/Yvms8RC/file-00000000f8547230a11cb6c6ff9489d9.png" alt="heart icon" class="absolute right-0 -top-12 md:-top-20 w-40 h-40 md:w-64 md:h-64 object-contain pointer-events-none select-none heart-float" />  
+            </span> <br /> <span class="text-primary">That Actually Last</span>  
+        </h1>
+
+        <p class="text-lg text-slate-600 dark:text-slate-400 max-w-lg leading-relaxed">Doctor-guided nutrition plans designed for working professionals who want real results, not temporary fixes.No fake promises. No edited photos. Just honest progress.</p>  
+        <div class="flex flex-col sm:flex-row gap-4 mt-2">  
+    <button onclick="openEliteModal()" class="relative flex items-center gap-3 h-14 px-5 rounded-full bg-[rgba(46,220,160,0.85)] text-background-dark text-[14px] font-bold shadow-[0_5px_12px_rgba(46,220,160,0.25),_inset_0_1px_0_rgba(255,255,255,0.45)] transition-all hover:bg-[rgba(46,220,160,0.9)] active:translate-y-[1px] whitespace-nowrap">  
+        <span class="w-9 h-9 rounded-full bg-white/20 flex items-center justify-center shrink-0">
+            <span class="material-symbols-outlined text-[18px]">calendar_month</span>
+        </span>  
+        <span>Book a Free Call</span>  
+        <span class="material-symbols-outlined text-[18px] ml-auto">chevron_right</span>  
+    </button>  
+
+    <a href="#transformations" class="relative flex items-center gap-3 h-14 px-5 rounded-full bg-white border border-slate-200 text-text-primary text-[14px] font-bold shadow-[0_2px_6px_rgba(0,0,0,0.05)] transition-all hover:bg-slate-50 active:translate-y-[0.5px] whitespace-nowrap">  
+        <span class="w-9 h-9 rounded-full bg-slate-100 flex items-center justify-center shrink-0">
+            <span class="material-symbols-outlined text-[18px] text-slate-600">play_circle</span>
+        </span>  
+        <span>View Success Stories</span>  
+        <span class="material-symbols-outlined text-[18px] text-slate-400 ml-auto">chevron_right</span>  
+    </a>  
+</div>
+
+        <div class="flex items-center gap-4 mt-6">  
+            <div class="flex -space-x-3">  
+            <div class="glass-avatar w-10 h-10 rounded-full bg-cover bg-center" style="background-image: url('https://i.ibb.co/49sqVsq/d52572a07b6166ce41412dea2fe3768e.webp'); animation-delay: 0s;"></div>  
+            <div class="glass-avatar w-10 h-10 rounded-full bg-cover bg-center" style="background-image: url('https://i.ibb.co/CDn1vsm/fc933abfb02eeb6b703bdf43fe42a055.webp'); animation-delay: 0.25s;"></div>  
+            <div class="glass-avatar w-10 h-10 rounded-full bg-cover bg-center" style="background-image: url('https://i.ibb.co/pB7J38Jk/bfd069957fd5f72135aa35a91c5a3eaa.webp'); animation-delay: 0.5s;"></div>  
+            </div>  
+            <p class="trust-glow text-sm whitespace-nowrap">Trusted by <span id="count-500">0</span>+ people all over</p>
+        </div>  
+    </div>  
+          <div class="relative w-full aspect-square md:aspect-auto md:h-[600px] lg:h-[700px] mb-64 md:mb-0">  
+        <div class="absolute inset-0 bg-primary/5 rounded-3xl overflow-hidden image-fade-wrap">
+            <div class="w-full h-full bg-cover bg-center opacity-90" style="background-image: url('https://i.ibb.co/BHYjqyqT/IMG-20260119-122221-760.webp')"></div>
+            
+            <div class="absolute bottom-0 left-0 right-0 p-6 pt-12 bg-gradient-to-t from-[#0E2A1F]/90 via-[#0E2A1F]/40 to-transparent flex flex-col justify-end items-center text-center">
+                <h1 class="text-white/90 text-[14px] md:text-xs font-medium leading-relaxed max-w-[90%]">
+                    Health Coach <span class="text-emerald-300 font-bold">Tanya Kesharwani</span> (right) with <span class="text-emerald-300 font-bold">Khushboo Nishad</span> (left), IMMAF Asian Gold Medalist (2025) 🥇 & Asian Best Fight Awardee (2024).
+                </h1>
+            </div>
+        </div> 
+
+        <div class="absolute top-[120%] left-0 md:top-10 md:left-auto md:-left-6 lg:-left-12 z-20 glass-badge p-4 rounded-2xl shadow-xl flex items-center gap-4 float-sm">  
+            <div class="bg-primary/20 p-2 rounded-lg text-primary"><span class="material-symbols-outlined text-brand text-3xl">groups</span></div>  
+            <div><p class="text-xl font-bold text-background-dark">1000+</p><p class="text-[10px] font-bold uppercase text-slate-500 tracking-tighter">Transformations</p></div>  
+        </div>  
+
+        <div class="absolute top-[120%] right-0 md:top-auto md:bottom-20 md:right-auto md:-right-6 lg:-right-8 z-30 glass-badge p-4 rounded-2xl shadow-xl flex items-center gap-4">  
+            <div class="bg-primary/20 p-2 rounded-lg text-primary"><span class="material-symbols-outlined">trending_up</span></div>  
+            <div><p class="text-xl font-bold text-background-dark">98%</p><p class="text-[10px] font-bold uppercase text-slate-500 tracking-tighter">Success Rate</p></div>  
+        </div>  
+    </div>
+
+</section>  
+
+<section id="about" class="py-20 md:py-32 lg:py-40 relative overflow-hidden">
+    <div class="absolute top-1/2 left-0 w-[30rem] h-[30rem] bg-[#00a98f]/10 rounded-full blur-[120px] -z-10"></div>
+    <div class="absolute bottom-0 right-0 w-[25rem] h-[25rem] bg-ios-blue/5 rounded-full blur-[100px] -z-10"></div>
+    <div class="max-w-[1200px] mx-auto px-4 md:px-6">
+        <div class="mb-12 md:mb-16 lg:mb-20 text-center md:text-left">
+            <div class="inline-block mb-4 px-4 py-1.5 rounded-full bg-[#00a98f]/10 border border-[#00a98f]/20">
+                <h4 class="text-[#00a98f] font-bold text-[10px] md:text-[11px] tracking-widest uppercase">Verified Specialist</h4>
+            </div>
+            <h2 class="text-3xl md:text-5xl lg:text-6xl font-bold dark:text-white tracking-tight">Meet Your New <br class="hidden md:block"/><span class="text-black/40 dark:text-white/40">Holistic Health Partner.</span></h2>
+        </div>
+        <div class="id="about ios-glass rounded-[2.5rem] p-6 md:p-12 lg:p-16 relative">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 md:gap-16 lg:gap-24 items-center">
+                <div class="col-span-1 lg:col-span-5 relative order-1">
+                    <div class="relative rounded-[2rem] overflow-hidden aspect-[4/5] shadow-2xl group">
+                        <img src="https://i.ibb.co/WWLYBvsN/IMG-20260131-233347-031.webp" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" alt="Tanya Sharma">
+                        <div class="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent opacity-60"></div>
+                        <div class="absolute bottom-6 left-6 right-6">
+                            <div class="ios-glass p-4 rounded-2xl flex items-center gap-4">
+                                <div class="w-10 h-10 rounded-full bg-[#00a98f] flex items-center justify-center text-white shadow-lg shadow-[#00a98f]/40"><span class="material-symbols-outlined text-xl">award_star</span></div>
+                                <div><p class="text-white/80 text-[10px] uppercase font-bold tracking-wider">Rating</p><p class="text-white font-bold text-lg leading-none">4.9/5.0</p></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-span-1 lg:col-span-7 order-2 flex flex-col gap-6 lg:gap-8">
+                    <div>
+                        <h3 class="text-4xl md:text-5xl lg:text-6xl font-bold text-black dark:text-white flex items-center gap-3 tracking-tight">Tanya Kesharwani<span class="material-symbols-outlined text-[#00a98f] text-3xl md:text-4xl" title="Verified">verified</span></h3>
+                        <p class="text-lg md:text-xl text-[#00a98f] font-medium mt-2">Certified Holistic Nutritionist</p>
+                    </div>
+                    <div>
+                        <h4 class="text-[#00a98f] font-bold text-xl mb-4">Overview</h4>
+                        <div class="flex flex-wrap gap-3 mb-4 w-full">
+                            <div class="flex items-center gap-3 bg-white rounded-xl px-3 py-2 shadow-[0_2px_8px_rgba(0,0,0,0.04)] border border-slate-100 flex-1 min-w-[150px]">
+                                <div class="w-9 h-9 rounded-lg bg-[#00a98f]/10 flex items-center justify-center shrink-0"><i class="fa-solid fa-award text-[#00a98f] text-sm"></i></div>
+                                <div class="leading-tight pr-2"><p class="text-sm font-semibold text-slate-900">3+ Years</p><p class="text-[11px] text-slate-400 font-medium">Experience</p></div>
+                            </div>
+                            <div class="flex items-center gap-3 bg-white rounded-xl px-3 py-2 shadow-[0_2px_8px_rgba(0,0,0,0.04)] border border-slate-100 flex-1 min-w-[150px]">
+                                <div class="w-9 h-9 rounded-lg bg-[#00a98f]/10 flex items-center justify-center shrink-0"><i class="fa-solid fa-users text-[#00a98f] text-sm"></i></div>
+                                <div class="leading-tight pr-2"><p class="text-sm font-semibold text-slate-900">100+</p><p class="text-[11px] text-slate-400 font-medium">Active Clients</p></div>
+                            </div>
+                        </div>
+                        <p class="text-black/60 dark:text-white/60 text-base md:text-lg leading-relaxed max-w-xl">I help people who are tired of strict diets, gym pressure, and temporary results.
+My approach focuses on real food, realistic routines, and long-term health, so you can lose weight without ruining your lifestyle or energy levels.</p>
+                    </div>
+                    <div class="flex items-center gap-3 mt-2 w-full">
+             <a href="#kullu" class="flex-1 bg-[#00a98f] hover:bg-[#008f7a] text-white text-sm font-semibold h-11 px-6 rounded-xl shadow-md shadow-[#00a98f]/20 flex items-center justify-center gap-2 transition-all hover:scale-[1.02]">
+                            <span>Book Session</span><span class="material-symbols-outlined text-[18px]">arrow_forward</span>
+                        </a>
+                                           <a href="https://www.instagram.com/tanya_wellness_coach?igsh=MTEyejY2M2Jpb2UwdA==" target="_blank" rel="noopener noreferrer" class="w-11 h-11 bg-white border border-slate-100 rounded-xl flex items-center justify-center text-[#00a98f] shadow-sm hover:scale-105 transition-transform">
+    <i class="fa-brands fa-instagram text-lg"></i>
+</a>
+                        <a href="https://www.facebook.com/share/188adhitqy/" target="_blank" rel="noopener noreferrer" class="w-11 h-11 bg-white border border-slate-100 rounded-xl flex items-center justify-center text-[#00a98f] shadow-sm hover:scale-105 transition-transform">
+    <i class="fa-brands fa-facebook text-lg"></i>
+</a>
+
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="h-20 md:h-12"></div>
+    <div class="relative h-0 w-full overflow-visible flex justify-center z-20">
+    <div class="absolute inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white/60 backdrop-blur-2xl backdrop-saturate-150 border border-white/50 shadow-[0_0_0_1px_rgba(255,255,255,0.75),0_0_18px_rgba(16,185,129,0.85),0_0_36px_rgba(16,185,129,0.65),0_0_70px_rgba(16,185,129,0.45),inset_0_1px_0_rgba(255,255,255,0.7)] pointer-events-none">
+        <span class="relative flex h-2.5 w-2.5"><span class="absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-60 animate-ping"></span><span class="relative inline-flex h-2.5 w-2.5 rounded-full bg-emerald-500 shadow-[0_0_10px_rgba(16,185,129,1),0_0_20px_rgba(16,185,129,0.6)]"></span></span>
+        <span class="text-xs font-semibold tracking-wide text-emerald-700">STATS SECTION</span>
+      </div>
+    </div> 
+    <div class="h-20 md:h-12"></div>
+<div class="max-w-[1200px] mx-auto px-4 md:px-6">
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-6 md:gap-8 lg:gap-12">
+        <div class="ios-glass p-8 md:p-10 rounded-[2rem] md:rounded-ios hover:scale-[1.02] transition-all flex flex-col h-full">
+           <div class="w-12 h-12 md:w-14 md:h-14 rounded-[14px] bg-gradient-to-br from-white to-slate-100 shadow-[0_6px_16px_rgba(0,0,0,0.08)] border border-black/5 flex items-center justify-center mb-6 shrink-0">
+               <span class="material-symbols-outlined text-brand text-3xl icon-glow">verified_user</span>
+           </div>
+           <h3 class="text-3xl lg:text-4xl font-bold mb-3 dark:text-white tracking-tight leading-tight">3+ Years of Experience</h3>
+           <p class="text-black/50 dark:text-white/50 font-medium text-sm lg:text-base">Helping clients improve weight, energy, and metabolic health through science-backed nutrition.</p>
+        </div>
+
+        <div class="ios-glass p-8 md:p-10 rounded-[2rem] md:rounded-ios hover:scale-[1.02] transition-all flex flex-col h-full">
+            <div class="w-12 h-12 md:w-14 md:h-14 rounded-[14px] bg-gradient-to-br from-white to-slate-100 shadow-[0_6px_16px_rgba(0,0,0,0.08)] border border-black/5 flex items-center justify-center mb-6 shrink-0">
+                <span class="material-symbols-outlined text-brand text-3xl icon-glow">ecg_heart</span>
+            </div>
+            <h3 class="text-3xl lg:text-4xl font-bold mb-3 dark:text-white tracking-tight leading-tight whitespace-nowrap lg:whitespace-normal">1000+ Client <br>Results</h3>
+            <p class="text-black/50 dark:text-white/50 font-medium text-sm lg:text-base">Real people. Real progress. No crash diets or temporary fixes.</p>
+        </div>
+
+        <div class="ios-glass p-8 md:p-10 rounded-[2rem] md:rounded-ios hover:scale-[1.02] transition-all flex flex-col h-full">
+          <div class="w-12 h-12 md:w-14 md:h-14 rounded-[14px] bg-gradient-to-br from-white to-slate-100 shadow-[0_6px_16px_rgba(0,0,0,0.08)] border border-black/5 flex items-center justify-center mb-6 shrink-0">
+              <span class="material-symbols-outlined text-brand text-3xl icon-glow">biotech</span>
+          </div>
+          <h3 class="text-3xl lg:text-4xl font-bold mb-3 dark:text-white tracking-tight leading-tight">90% Client Retention</h3>
+          <p class="text-black/50 dark:text-white/50 font-medium text-sm lg:text-base">Most clients stay because the plans fit their lifestyle and actually work.</p>
+        </div>
+    </div>
+</div>
+
+</section>
+    
+<section id="awards" class="ce-section">
+
+    <div class="ce-wrapper">
+        <div class="ce-info-panel">
+            <div class="header-group">
+                <h1 class="ce-title">Certified <span class="ce-text-highlight">Excellence</span></h1>
+                <p class="ce-subtitle">Guided by established health principles and best practices.</p>
+            </div>
+            <div class="ce-widget-card ios-glass">
+                <div class="ce-widget-header">
+                    <div class="ce-icon-box"><span class="material-symbols-outlined">trophy</span></div>
+                    <div class="ce-widget-text"><h3>Focused on high-standard.</h3><p>Health coaching</p></div>
+                </div>
+                <div class="ce-tags-row"><span class="ce-tag">Elite Tier</span><span class="ce-tag blue">Top Coach</span></div>
+            </div>
+            <div class="ce-badges-container">
+                <div class="ce-badge"><svg width="16" height="16" viewBox="0 0 24 24" fill="#134e4a"><path d="M12 1L3 5v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V5l-9-4z"/></svg>Wellness Expert</div>
+                <div class="ce-badge"><div class="ce-dot"></div>Top Precision Level</div>
+            </div>
+        </div>
+        <div class="ce-image-panel">
+            <div class="ce-image-box"><img src="https://i.ibb.co/5gpd3hSm/IMG-20260118-154124-583.webp" alt="Awards Shelf" class="ce-image w-full h-full object-cover"></div>
+            <div class="ce-features"><div class="ce-feature-pill">Training</div><div class="ce-feature-pill">Nutrition</div><div class="ce-feature-pill">Recovery</div></div>
+        </div>
+    </div>
+</section>
+
+<section id="transformations" class="outcomes-section pb-24 lg:pb-32">
+<div class="outcomes-header">
+    <span class="pill-eyebrow">
+        <span class="w-2 h-2 rounded-full bg-emerald-400 shadow-[0_0_8px_rgba(52,211,153,0.8)] animate-pulse"></span>
+        VERIFIED SOCIAL PROOF
+    </span>
+    <div class="header-group"><h1 class="outcomes-title">Client <span class="ce-text-highlight" style="color:#14B478">Wins</span></h1></div>
+  </div>
+  <div class="marquee mb-20 lg:mb-28">
+    <div class="marquee-track">
+      <div class="outcome-card ios-glass">
+  <img src="https://i.ibb.co/99Tb9DjJ/IMG-20260120-014049-429.webp" />
+  <span class="pill">Fat Loss −12kg</span>
+  <div class="stars">★★★★★</div>
+  <p class="quote">“Sustainable and realistic. Easy to stay consistent.”</p>
+  <span class="author">Software Engineer</span>
+</div>
+
+<div class="outcome-card ios-glass">
+  <img src="https://i.ibb.co/V0sf6kgn/IMG-20260120-014027-794.webp" />
+  <span class="pill">Weight −12kg</span>
+  <div class="stars">★★★★★</div>
+  <p class="quote">“Lost weight without feeling restricted.”</p>
+  <span class="author">Homemaker</span>
+</div>
+
+
+<div class="outcome-card ios-glass">
+  <img src="https://i.ibb.co/3mRNhBYH/IMG-20260120-014033-494.webp" />
+  <span class="pill">Weight −18kg</span>
+  <div class="stars">★★★★★</div>
+  <p class="quote">“Clear structure, no extreme dieting.”</p>
+  <span class="author">College Student</span>
+</div>
+
+<div class="outcome-card ios-glass">
+  <img src="https://i.ibb.co/V0LrvNBf/IMG-20260120-014017-972.webp" />
+  <span class="pill">Weight -35kg</span>
+  <div class="stars">★★★★★</div>
+  <p class="quote">“Helped me stay disciplined long term.”</p>
+  <span class="author">Office Professional</span>
+</div>
+
+<div class="outcome-card ios-glass">
+  <img src="https://i.ibb.co/MD5bzXNz/IMG-20260120-014023-954.webp" />
+  <span class="pill">Weight −40kg</span>
+  <div class="stars">★★★★★</div>
+  <p class="quote">“Better energy, focus, and consistency.”</p>
+  <span class="author">Office Professional</span>
+</div>
+
+<div class="outcome-card ios-glass">
+  <img src="https://i.ibb.co/CpBwYqVz/IMG-20260120-014054-426.webp" />
+  <span class="pill">Fat Loss −40%</span>
+  <div class="stars">★★★★★</div>
+  <p class="quote">“Simple habits, visible results.”</p>
+  <span class="author">Homemaker</span>
+</div>
+
+<div class="outcome-card ios-glass">
+  <img src="https://i.ibb.co/3mhDSFHv/IMG-20260121-102136-548.webp" />
+  <span class="pill">Weight -23kg</span>
+  <div class="stars">★★★★★</div>
+  <p class="quote">“Lost weight steadily and feel more active every day.”</p>
+  <span class="author">Office Professional</span>
+</div>
+
+<div class="outcome-card ios-glass">
+  <img src="https://i.ibb.co/YT7GTk4G/IMG-20260120-014045-354.webp" />
+  <span class="pill">Weight −17kg</span>
+  <div class="stars">★★★★★</div>
+  <p class="quote">“Lost weight without feeling restricted.”</p>
+  <span class="author">Homemaker</span>
+</div>
+
+<div class="outcome-card ios-glass">
+  <img src="https://i.ibb.co/939Px14j/IMG-20260121-102227.webp" />
+  <span class="pill">Weight −45kg</span>
+  <div class="stars">★★★★★</div>
+  <p class="quote">“Simple habits helped me stay consistent.”</p>
+  <span class="author">Homemaker</span>
+</div>
+
+<div class="outcome-card ios-glass">
+  <img src="https://i.ibb.co/3YdT1yRb/IMG-20260121-102256.webp" />
+  <span class="pill">Weight -65kg</span>
+  <div class="stars">★★★★★</div>
+  <p class="quote">“Better mobility, energy, and daily comfort.”</p>
+  <span class="author">Retired (Senior Citizen)</span>
+</div>
+
+<div class="outcome-card ios-glass">
+  <img src="https://i.ibb.co/G4DPrF68/IMG-20260121-102139-428.webp" />
+  <span class="pill">Weight −32kg</span>
+  <div class="stars">★★★★★</div>
+  <p class="quote">“Balanced approach that fit my lifestyle.”</p>
+  <span class="author">Homemaker</span>
+</div>
+
+<div class="outcome-card ios-glass">
+  <img src="https://i.ibb.co/ccmB6CQC/IMG-20260121-102243.webp" />
+  <span class="pill">Energy +40%</span>
+  <div class="stars">★★★★★</div>
+  <p class="quote">“Improved focus, energy, and daily routine.”</p>
+  <span class="author">Homemaker</span>
+</div>
+
+<div class="outcome-card ios-glass">
+  <img src="https://i.ibb.co/V0sf6kgn/IMG-20260120-014027-794.webp" />
+  <span class="pill">Fat Loss −8kg</span>
+  <div class="stars">★★★★★</div>
+  <p class="quote">“Weight loss felt sustainable and stress-free.”</p>
+  <span class="author">Marketing Executive</span>
+</div>
+<div class="outcome-card ios-glass">
+  <img src="https://i.ibb.co/60X582XM/IMG-20260120-014020-459.webp" />
+  <span class="pill">Stress ↓</span>
+  <div class="stars">★★★★★</div>
+  <p class="quote">“Improved sleep and overall routine.”</p>
+  <span class="author">Operations Manager</span>
+</div>    </div>
+  </div>
+  
+  
+ <div class="video-review-divider"><span class="video-review-pill">Video Review</span></div>
+  <div class="video-cards-wrap">
+      <div class="video-card ios-glass">
+          <div class="video-thumb">
+              <iframe class="w-full h-full object-cover" src="https://www.youtube.com/embed/_tXZiPijwgA?modestbranding=1" title="Elena Performance" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+          </div>
+          <div class="video-content">
+              <h3>Ritu & Manoj: A Real Health Transformation</h3>
+              <p>“We lost weight and feel healthier together.
+Our energy and daily routine improved.”</p>
+              <div class="video-progress"><div class="bar"><span style="width:78%"></span></div><span class="percent">+78% Health</span></div>
+          </div>
+      </div>
+      
+      <div class="video-card ios-glass">
+          <div class="video-thumb">
+               <iframe class="w-full h-full object-cover" src="https://www.youtube.com/embed/dqFmVdvYBBI?modestbranding=1" title="Mark Gains" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>    </div>
+          <div class="video-content">
+              <h3>Shushma S. : Lost 65 Kg in 18 months. Changed her way of life.</h3>
+              <p>“The guidance was very clear and valuable, I changed my way of life. With the right guidance, structure, and mindset, this journey became sustainable, not a struggle.”</p>
+              <div class="video-progress"><div class="bar"><span style="width:92%"></span></div><span class="percent">+92% Wellness</span></div>
+          </div>
+      </div>
+  </div>
+
+</section>
+
+<section id="process" class="process-section relative overflow-hidden pt-20 pb-32 lg:pb-48" style="background: linear-gradient(to bottom, #F3F7F5 0%, #ecfdf5 50%, #F3F7F5 100%);">
+   <div class="absolute top-1/4 right-0 w-[30rem] h-[30rem] bg-[#00a98f]/10 rounded-full blur-[120px] -z-10"></div>
+    <div class="absolute bottom-0 left-0 w-full h-32 bg-gradient-to-t from-[#F3F7F5] to-transparent z-10"></div>
+
+    <div class="max-w-[1000px] mx-auto px-4 md:px-6 relative z-0">
+        <div class="text-center mb-16 lg:mb-24">
+            <div class="inline-block mb-4 px-4 py-1.5 rounded-full bg-emerald-100/40 border border-emerald-200/50">
+                <h4 class="text-[#00a98f] font-bold text-[11px] tracking-widest uppercase">METHODOLOGY</h4>
+            </div>
+            <h2 class="text-4xl md:text-5xl lg:text-7xl font-bold text-black dark:text-white tracking-tight">The Elite Process</h2>
+        </div>
+
+        <div class="relative ml-4 md:ml-12">
+            <div class="absolute left-6 top-6 bottom-6 border-l-2 border-emerald-500/30"></div>
+            <div class="relative flex flex-col gap-12 lg:gap-20">
+                <div class="method-step flex flex-col md:flex-row items-start gap-6 md:gap-10 lg:gap-16">
+                    <div class="w-12 h-12 rounded-full bg-emerald-500 flex items-center justify-center text-white shadow-lg shadow-emerald-500/40 shrink-0 relative z-10 border-4 border-[#F3F7F5]"><span class="material-symbols-outlined text-xl">search</span></div>
+                    <div class="ios-glass p-8 lg:p-12 rounded-[2rem] flex-1 relative transform transition-all duration-300 hover:-translate-y-1"><span class="absolute top-6 right-8 text-5xl lg:text-7xl font-bold text-emerald-500/10">01</span><h3 class="text-xl lg:text-3xl font-bold text-black dark:text-white mb-3 lg:mb-4">01. Discovery</h3><p class="text-black/60 dark:text-white/60 leading-relaxed text-base lg:text-lg">We start with a friendly 15-minute call to understand your routine, eating habits, health concerns, and goals.</p></div>
+                </div>
+                <div class="method-step flex flex-col md:flex-row items-start gap-6 md:gap-10 lg:gap-16">
+                    <div class="w-12 h-12 rounded-full bg-emerald-500 flex items-center justify-center text-white shadow-lg shadow-emerald-500/40 shrink-0 relative z-10 border-4 border-[#F3F7F5]"><span class="material-symbols-outlined text-xl">straighten</span></div>
+                    <div class="ios-glass p-8 lg:p-12 rounded-[2rem] flex-1 relative transform transition-all duration-300 hover:-translate-y-1"><span class="absolute top-6 right-8 text-5xl lg:text-7xl font-bold text-emerald-500/10">02</span><h3 class="text-xl lg:text-3xl font-bold text-black dark:text-white mb-3 lg:mb-4">02. Personalized Plan</h3><p class="text-black/60 dark:text-white/60 leading-relaxed text-base lg:text-lg">You receive a nutrition plan tailored to your lifestyle, not a generic diet chart.
+No starvation. No fancy foods. Just realistic nutrition.</p></div>
+                </div>
+                <div class="method-step flex flex-col md:flex-row items-start gap-6 md:gap-10 lg:gap-16">
+                    <div class="w-12 h-12 rounded-full bg-emerald-500 flex items-center justify-center text-white shadow-lg shadow-emerald-500/40 shrink-0 relative z-10 border-4 border-[#F3F7F5]"><span class="material-symbols-outlined text-xl">groups</span></div>
+                    <div class="ios-glass p-8 lg:p-12 rounded-[2rem] flex-1 relative transform transition-all duration-300 hover:-translate-y-1"><span class="absolute top-6 right-8 text-5xl lg:text-7xl font-bold text-emerald-500/10">03</span><h3 class="text-xl lg:text-3xl font-bold text-black dark:text-white mb-3 lg:mb-4">03. Guided Support</h3><p class="text-black/60 dark:text-white/60 leading-relaxed text-base lg:text-lg">You don’t do this alone.
+We stay connected through regular check-ins, progress reviews, and ongoing guidance so you stay consistent even on busy days.</p></div>
+                </div>
+                <div class="method-step flex flex-col md:flex-row items-start gap-6 md:gap-10 lg:gap-16">
+                    <div class="w-12 h-12 rounded-full bg-emerald-500 flex items-center justify-center text-white shadow-lg shadow-emerald-500/40 shrink-0 relative z-10 border-4 border-[#F3F7F5]"><span class="material-symbols-outlined text-xl">trending_up</span></div>
+                    <div class="ios-glass p-8 lg:p-12 rounded-[2rem] flex-1 relative transform transition-all duration-300 hover:-translate-y-1"><span class="absolute top-6 right-8 text-5xl lg:text-7xl font-bold text-emerald-500/10">04</span><h3 class="text-xl lg:text-3xl font-bold text-black dark:text-white mb-3 lg:mb-4">04. Sustainable Results</h3><p class="text-black/60 dark:text-white/60 leading-relaxed text-base lg:text-lg"> As your body changes, we adjust your plan to ensure progress continues safely and sustainably. This is where long-term habits are built.</p></div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<div class="relative z-20 -mt-12 flex justify-center pb-20">
+    <button onclick="openEliteModal()" class="bg-gradient-to-r from-emerald-500 to-teal-500 hover:from-emerald-400 hover:to-teal-400 text-white text-base font-bold h-14 px-10 rounded-full shadow-lg shadow-emerald-500/30 flex items-center justify-center gap-2 transition-all hover:scale-[1.02] border-t border-white/20">
+        <span>Get Healthy Now</span><span class="material-symbols-outlined text-[20px]">arrow_forward</span>
+    </button>
+</div>
+
+<section id="kullu" class="pricing-section relative overflow-hidden py-20 md:py-32 lg:py-40">
+    <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[40rem] h-[40rem] bg-[#00a98f]/5 rounded-full blur-[120px] -z-10"></div>
+    <div class="max-w-[1200px] mx-auto px-4 md:px-6">
+        <div class="text-center mb-16 lg:mb-24">
+             <div class="inline-block mb-4 px-4 py-1.5 rounded-full bg-emerald-100/40 border border-emerald-200/50"><h4 class="text-[#00a98f] font-bold text-[11px] tracking-widest uppercase">ELEVATE YOUR PERFORMANCE</h4></div>
+            <h2 class="text-4xl md:text-5xl lg:text-7xl font-bold text-black dark:text-white tracking-tight mb-4">Invest in Your <span class="text-emerald-500">Vitality</span></h2>
+            <p class="text-black/60 max-w-xl lg:max-w-2xl mx-auto text-lg">Uncompromising physical optimization for high-performers. Join the elite who refuse to settle for average health.</p>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-8 lg:gap-16 items-start">
+            <div class="relative overflow-hidden rounded-[2.5rem] p-8 lg:p-12 border border-emerald-900/10 bg-[#022c22] text-white shadow-2xl flex flex-col gap-6 lg:gap-8 hover:scale-[1.02] transition-transform duration-300">
+                <div><p class="text-xs font-bold text-white/50 uppercase tracking-widest mb-2">PHASE 01: AUDIT</p><h3 class="text-2xl lg:text-4xl font-bold text-white mb-2">Free Health Consultation</h3><div class="flex items-baseline gap-1"><span class="text-4xl lg:text-5xl font-bold text-white">15 mins • Free</span></div></div>
+                <ul class="flex flex-col gap-4 lg:gap-6 text-sm lg:text-base font-medium text-white/70">
+                    <li class="flex items-center gap-3"><span class="material-symbols-outlined text-emerald-400 text-lg">check</span> 15-minute health & lifestyle review
+</li>
+                    <li class="flex items-center gap-3"><span class="material-symbols-outlined text-emerald-400 text-lg">check</span> Understanding your weight & health challenges
+</li>
+                    <li class="flex items-center gap-3"><span class="material-symbols-outlined text-emerald-400 text-lg">check</span> Clear next steps for sustainable results</li>
+                </ul>
+                <button onclick="openEliteModal()" class="w-full bg-white text-[#0f3026] text-sm lg:text-base font-bold h-12 lg:h-14 rounded-xl shadow-sm hover:bg-emerald-50 transition-colors">Book Free Consultation</button>
+            </div>
+            <div class="ios-glass p-8 lg:p-12 rounded-[2.5rem] relative flex flex-col gap-6 lg:gap-8 border-emerald-500/20 bg-gradient-to-b from-white/80 to-emerald-50/50 hover:scale-[1.02] transition-transform duration-300">
+                 <div><p class="text-xs font-bold text-emerald-600 uppercase tracking-widest mb-2">PHASE 02: MASTERY</p><h3 class="text-2xl lg:text-4xl font-bold text-black mb-2">1-on-1 Nutrition & Lifestyle Coaching</h3><div class="flex items-baseline gap-1"><span class="bg-emerald-500 text-white text-[10px] font-bold px-3 py-1 rounded-full uppercase tracking-wide">Limited Slots</span></div></div>
+              <div class="absolute top-8 right-8"></div>
+               
+  <ul class="flex flex-col gap-4 lg:gap-6 text-sm lg:text-base font-medium text-black/70">
+                    <li class="flex items-center gap-3"><span class="material-symbols-outlined text-emerald-500 text-lg">verified</span> Direct access to your nutrition coach
+</li>
+                    <li class="flex items-center gap-3"><span class="material-symbols-outlined text-emerald-500 text-lg">verified</span> Fully personalized food & lifestyle plans
+</li>
+                    <li class="flex items-center gap-3"><span class="material-symbols-outlined text-emerald-500 text-lg">verified</span> Regular 1-on-1 progress check-ins
+Health markers tracked when required
+</li>
+                    <li class="flex items-center gap-3"><span class="material-symbols-outlined text-emerald-500 text-lg">verified</span> Science-backed methods (no extremes)</li>
+                    <li class="flex items-center gap-3"><span class="material-symbols-outlined text-emerald-500 text-lg">verified</span> Health markers tracked when required</li>
+                </ul>
+     <button onclick="openDiscoveryModal()"  class="flex items-center justify-center w-full bg-emerald-500 hover:bg-emerald-400 text-white text-sm lg:text-base font-bold h-12 lg:h-14 rounded-xl shadow-lg shadow-emerald-500/30 transition-all hover:scale-[1.02]">
+    Apply For Coaching
+</a>
+    </div>
+        </div>
+    </div>
+</section>
+
+<section id="faqs" class="py-20 md:py-32 lg:py-40 relative">
+  <div class="max-w-[1200px] mx-auto px-4 md:px-6">
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-24 items-start">
+
+      <div class="lg:col-span-4 flex flex-col gap-8">
+        <div>
+          <div class="inline-block mb-3 px-3 py-1 rounded-full bg-emerald-100/50 border border-emerald-200">
+            <span class="text-[#00a98f] font-bold text-[10px] tracking-widest uppercase">
+              SUPPORT
+            </span>
+          </div>
+          <h2 class="text-4xl lg:text-5xl font-bold text-black tracking-tight leading-tight">
+            Frequently asked questions
+          </h2>
+        </div>
+
+        <div class="ios-glass p-6 rounded-3xl bg-gradient-to-br from-white to-emerald-50/50">
+          <h4 class="text-lg font-bold text-black mb-2">
+            Still have questions?
+          </h4>
+          <p class="text-sm text-black/60 mb-6 leading-relaxed">
+            Can’t find the answer you’re looking for? Book a free consultation and get clear, honest guidance.
+          </p>
+          <button onclick="openEliteModal()" class="w-full bg-emerald-500 hover:bg-emerald-400 text-white text-sm font-semibold py-3 rounded-xl transition">
+            Book Free Consultation
+          </button>
+        </div>
+      </div>
+
+      <div class="lg:col-span-8 flex flex-col gap-4">
+
+        <details class="group ios-glass rounded-2xl overflow-hidden cursor-pointer">
+          <summary class="flex justify-between items-center p-6 lg:p-8 list-none">
+            <span class="font-bold text-black text-lg lg:text-xl">
+              Is this program suitable for busy working professionals?
+            </span>
+            <span class="material-symbols-outlined text-emerald-500 transition-transform duration-300 group-open:rotate-180">
+              expand_more
+            </span>
+          </summary>
+          <div class="px-6 pb-6 lg:px-8 lg:pb-8 text-black/60 text-sm lg:text-base leading-relaxed">
+            Yes. This program is designed specifically for people with demanding work schedules. The nutrition and lifestyle plans are built around real routines — office hours, travel, family time, and stress — so you can stay consistent without following rigid diets or spending hours in the gym.
+          </div>
+        </details>
+
+        <details class="group ios-glass rounded-2xl overflow-hidden cursor-pointer">
+          <summary class="flex justify-between items-center p-6 lg:p-8 list-none">
+            <span class="font-bold text-black text-lg lg:text-xl">
+              Do I need to follow a strict diet or give up my favorite foods?
+            </span>
+            <span class="material-symbols-outlined text-emerald-500 transition-transform duration-300 group-open:rotate-180">
+              expand_more
+            </span>
+          </summary>
+          <div class="px-6 pb-6 lg:px-8 lg:pb-8 text-black/60 text-sm lg:text-base leading-relaxed">
+            No. There are no extreme restrictions or “all-or-nothing” rules. The focus is on sustainable nutrition using regular, home-style foods. The goal is long-term health and fat loss — not temporary results that are impossible to maintain.
+          </div>
+        </details>
+
+        <details class="group ios-glass rounded-2xl overflow-hidden cursor-pointer">
+          <summary class="flex justify-between items-center p-6 lg:p-8 list-none">
+            <span class="font-bold text-black text-lg lg:text-xl">
+              How much time will I need to invest daily?
+            </span>
+            <span class="material-symbols-outlined text-emerald-500 transition-transform duration-300 group-open:rotate-180">
+              expand_more
+            </span>
+          </summary>
+          <div class="px-6 pb-6 lg:px-8 lg:pb-8 text-black/60 text-sm lg:text-base leading-relaxed">
+            Most clients spend 15–30 minutes a day on recommended routines, including meals and simple activity guidance. This is not a high-maintenance program — it’s built to fit into busy days, not disrupt them.
+          </div>
+        </details>
+
+        <details class="group ios-glass rounded-2xl overflow-hidden cursor-pointer">
+          <summary class="flex justify-between items-center p-6 lg:p-8 list-none">
+            <span class="font-bold text-black text-lg lg:text-xl">
+              How is this different from other nutrition or weight-loss programs?
+            </span>
+            <span class="material-symbols-outlined text-emerald-500 transition-transform duration-300 group-open:rotate-180">
+              expand_more
+            </span>
+          </summary>
+          <div class="px-6 pb-6 lg:px-8 lg:pb-8 text-black/60 text-sm lg:text-base leading-relaxed">
+            This is a doctor-guided, highly personalized approach — not a generic diet chart. Plans are adjusted as your body and lifestyle change, with regular check-ins and real accountability. No fake promises, no edited photos, and no extreme methods.
+          </div>
+        </details>
+
+        <details class="group ios-glass rounded-2xl overflow-hidden cursor-pointer">
+          <summary class="flex justify-between items-center p-6 lg:p-8 list-none">
+            <span class="font-bold text-black text-lg lg:text-xl">
+              What happens after I book a free consultation?
+            </span>
+            <span class="material-symbols-outlined text-emerald-500 transition-transform duration-300 group-open:rotate-180">
+              expand_more
+            </span>
+          </summary>
+          <div class="px-6 pb-6 lg:px-8 lg:pb-8 text-black/60 text-sm lg:text-base leading-relaxed">
+            You’ll start with a 15-minute discovery call where your lifestyle, health goals, and challenges are discussed. If the program is a good fit, you’ll be guided on the next steps. There’s no pressure — the consultation is meant to give clarity, not force a decision.
+          </div>
+        </details>
+
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer class="relative pt-24 pb-12 overflow-hidden">
+    <div class="max-w-[1200px] mx-auto px-6 relative z-10">
+        <div class="ios-glass rounded-[3rem] p-12 md:p-20 text-center relative overflow-hidden bg-white/70 backdrop-blur-3xl border border-white/60 shadow-2xl">
+            <div class="absolute inset-0 bg-gradient-to-b from-white/40 to-transparent pointer-events-none"></div>
+            <h2 class="text-4xl md:text-6xl lg:text-7xl font-bold mb-6 tracking-tight text-[#0E2A1F]">Ready to break through?</h2>
+            <p class="text-[#0E2A1F]/70 text-lg lg:text-xl mb-10 max-w-xl mx-auto leading-relaxed">We only accept 5 new clients per month to ensure elite-level attention. Apply now to secure your consultation.</p>
+            <div class="flex flex-col md:flex-row items-center justify-center gap-6">
+    <a href="#kullu" class="flex items-center justify-center bg-gradient-to-r from-emerald-500 to-teal-500 hover:from-emerald-400 hover:to-teal-400 text-white text-base font-bold h-14 px-10 rounded-full shadow-[0_10px_20px_rgba(16,185,129,0.3)] transition-all hover:scale-105 border-t border-white/20">
+        Apply for Coaching
+    </a>
+    
+    <a href="#kullu" class="flex items-center gap-2 text-[#0E2A1F]/80 hover:text-[#0E2A1F] font-bold transition-colors group">
+        View Pricing Plans <span class="material-symbols-outlined text-sm group-hover:translate-x-1 transition-transform">north_east</span>
+    </a>
+</div>
+
+        </div>
+        <div class="mt-20 pt-10 border-t border-emerald-900/5 flex flex-col md:flex-row items-center justify-between gap-6 text-sm text-[#0E2A1F]/50">
+            <div class="flex items-center gap-2 text-[#0E2A1F]"><span class="material-symbols-outlined text-emerald-500">eco</span><span class="font-bold tracking-wide">Tanya FitCoach</span></div>
+            <p>© 2026 Tanya Kesharwani Health Coach. All rights reserved.</p>
+            <div class="flex gap-6 font-medium">
+                <a href="https://www.facebook.com/share/188adhitqy/" class="hover:text-emerald-600 transition-colors"><i class="fa-brands fa-instagram text-xl"></i></a>
+                <a href="https://www.instagram.com/tanya_wellness_coach?igsh=MTEyejY2M2Jpb2UwdA==" class="hover:text-emerald-600 transition-colors"><i class="fa-brands fa-facebook text-xl"></i></a>
+                
+                
+            </div>
+        </div>
+    </div>
+</footer>
+
+</main>
+
+<div id="modal-discovery" class="modal-overlay hidden fixed inset-0 z-[100] flex items-center justify-center p-4">
+    <div class="absolute inset-0 bg-black/40 backdrop-blur-sm" onclick="closeModals()"></div>
+    <div class="relative w-full max-w-5xl bg-white rounded-[2rem] shadow-2xl overflow-hidden min-h-[600px] flex flex-col md:flex-row animate-fade-in">
+        
+        <div id="success-discovery" class="hidden absolute inset-0 z-50 bg-white flex flex-col items-center justify-center text-center p-10">
+            <div class="w-20 h-20 bg-emerald-100 text-emerald-500 rounded-full flex items-center justify-center mb-6 animate-bounce">
+                <span class="material-symbols-outlined text-4xl">check_circle</span>
+            </div>
+            <h3 class="text-2xl font-bold text-[#0E2A1F]">Application Received!</h3>
+            <p class="text-slate-500 mt-2">Tanya will review your details and contact you shortly.</p>
+            <button onclick="closeModals()" class="mt-8 px-8 py-3 bg-emerald-500 text-white font-bold rounded-xl">Back to Site</button>
+        </div>
+
+        <div class="hidden md:flex w-2/5 bg-slate-50 p-10 flex-col justify-start relative overflow-hidden">
+             <div class="absolute top-0 right-0 w-64 h-64 bg-emerald-500/10 rounded-full blur-3xl -mr-16 -mt-16 pointer-events-none"></div>
+             <div class="relative z-10">
+                <div class="w-12 h-12 bg-white rounded-xl flex items-center justify-center shadow-sm mb-8"><span class="material-symbols-outlined text-emerald-500 text-2xl">eco</span></div>
+                <h3 class="text-3xl font-bold text-[#0E2A1F] mb-2 tracking-tight">1-on-1 Health Coaching</h3>
+                <p class="text-emerald-600 font-bold text-sm mb-6 uppercase tracking-wider">Nutrition & Lifestyle</p>
+                <ul class="space-y-4">
+                    <li class="flex items-start gap-3"><span class="material-symbols-outlined text-emerald-500 text-lg">check_circle</span><p class="text-slate-600 text-sm font-medium">1-on-1 progress check-ins</p></li>
+                    <li class="flex items-start gap-3"><span class="material-symbols-outlined text-emerald-500 text-lg">check_circle</span><p class="text-slate-600 text-sm font-medium">Science-backed methods</p></li>
+                    <li class="flex items-start gap-3"><span class="material-symbols-outlined text-emerald-500 text-lg">check_circle</span><p class="text-slate-600 text-sm font-medium">Fully personalized</p></li>
+                </ul>
+             </div>
+        </div>
+
+        <div class="w-full md:w-3/5 p-6 md:p-10 bg-white relative flex flex-col justify-start max-h-[90vh] overflow-y-auto">
+            <button onclick="closeModals()" class="absolute top-6 right-6 text-slate-400 hover:text-slate-600 transition-colors z-20"><span class="material-symbols-outlined">close</span></button>
+            <div class="mb-6"><div class="inline-block px-3 py-1 rounded-md bg-emerald-50 border border-emerald-100 text-[#0E2A1F] text-xs font-bold tracking-widest uppercase">Consultation Application</div></div>
+
+            <form action="https://formspree.io/f/mkojypol" method="POST" onsubmit="handleDiscoveryFormSubmit(event)" class="flex flex-col gap-6">
+                <div class="space-y-4">
+                    <p class="text-[10px] font-bold text-emerald-600 uppercase tracking-widest border-b border-emerald-100 pb-1">1. Personal Details</p>
+                    <div class="grid grid-cols-3 gap-4">
+                        <div class="col-span-2">
+                            <label class="form-label">Full Name *</label>
+                            <input name="full_name" type="text" required placeholder="Your Name" class="form-input">
+                        </div>
+                        <div>
+                            <label class="form-label">Age *</label>
+                            <input name="age" type="number" required placeholder="e.g. 28" class="form-input">
+                        </div>
+                    </div>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        <div>
+                            <label class="form-label">WhatsApp Number *</label>
+                            <input name="whatsapp" type="tel" required placeholder="+91 ..." class="form-input">
+                        </div>
+                        <div>
+                            <label class="form-label">Email Address *</label>
+                            <input name="email" type="email" required placeholder="you@example.com" class="form-input">
+                        </div>
+                    </div>
+                    <div>
+                        <label class="form-label">Gender</label>
+                        <select name="gender" class="form-input">
+                            <option value="" disabled selected>Select Gender</option>
+                            <option>Male</option>
+                            <option>Female</option>
+                            <option>Prefer not to say</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="space-y-4">
+                    <p class="text-[10px] font-bold text-emerald-600 uppercase tracking-widest border-b border-emerald-100 pb-1">2. Health & Lifestyle</p>
+                    <div class="grid grid-cols-2 gap-4">
+                        <div><label class="form-label">Current Weight (kg)</label><input name="weight" type="number" placeholder="e.g. 85" class="form-input"></div>
+                        <div><label class="form-label">Height (cm/ft)</label><input name="height" type="text" placeholder="e.g. 5'10" class="form-input"></div>
+                    </div>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        <div>
+                            <label class="form-label">Primary Goal</label>
+                            <select name="goal" class="form-input">
+                                <option>Fat Loss</option>
+                                <option>Body Recomposition</option>
+                                <option>Lifestyle & Energy Improvement</option>
+                                <option>Muscle Gain</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label class="form-label">Dietary Preference</label>
+                            <select name="diet" class="form-input">
+                                <option>Non-Vegetarian</option>
+                                <option>Vegetarian</option>
+                                <option>Eggetarian</option>
+                                <option>Vegan</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div>
+                        <label class="form-label">Have you tried coaching before?</label>
+                        <select name="coaching_history" class="form-input">
+                            <option>No</option>
+                            <option>Yes</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="form-label">Any Medical Conditions or Injuries?</label>
+                        <input name="medical_conditions" type="text" placeholder="Optional (e.g. Thyroid, PCOS...)" class="form-input">
+                    </div>
+                </div>
+
+                <div class="space-y-4">
+                    <p class="text-[10px] font-bold text-emerald-600 uppercase tracking-widest border-b border-emerald-100 pb-1">3. Commitment Check</p>
+                    <div>
+                        <label class="form-label">Are you ready to commit for 3 months?</label>
+                        <select name="commitment" class="form-input">
+                            <option>Yes, I'm ready.</option>
+                            <option>I'm not sure yet.</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="form-label">What is your #1 reason for wanting to change NOW? *</label>
+                        <textarea name="reason" required placeholder="Be honest… Why is now the right time?" class="form-input h-24 py-3 resize-none"></textarea>
+                    </div>
+                </div>
+
+                <div>
+                    <button type="submit" class="w-full bg-emerald-500 hover:bg-emerald-600 text-white font-bold h-14 rounded-xl transition-all shadow-lg shadow-emerald-500/25 flex items-center justify-center gap-2">
+                        <span>Submit Application</span><span class="material-symbols-outlined text-sm">arrow_forward</span>
+                    </button>
+                    <p class="text-center text-[10px] text-slate-400 mt-3 font-medium flex items-center justify-center gap-1"><span class="material-symbols-outlined text-xs text-emerald-500">lock</span> 100% Secure & Confidential</p>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+<div id="modal-elite" class="modal-overlay hidden fixed inset-0 z-[100] flex items-center justify-center p-4">
+    <div class="absolute inset-0 bg-black/40 backdrop-blur-sm" onclick="closeModals()"></div>
+    <div class="relative w-full max-w-5xl bg-white rounded-[2rem] shadow-2xl overflow-hidden min-h-[600px] flex flex-col md:flex-row animate-fade-in">
+        
+        <div id="success-elite" class="hidden absolute inset-0 z-50 bg-[#022c22] flex flex-col items-center justify-center text-center p-10">
+            <div class="w-24 h-24 bg-emerald-500/20 text-emerald-400 rounded-full flex items-center justify-center mb-6 animate-bounce">
+                <span class="material-symbols-outlined text-5xl">verified</span>
+            </div>
+            <h3 class="text-3xl font-bold text-white tracking-tight">Application Submitted!</h3>
+            <p class="text-emerald-100/60 mt-3 text-lg">We'll be in touch shortly.</p>
+            <button onclick="closeModals()" class="mt-8 px-8 py-3 bg-emerald-500 hover:bg-emerald-400 text-white font-bold rounded-xl transition-all shadow-lg shadow-emerald-500/20">Back to Site</button>
+        </div>
+
+        <div class="hidden md:flex w-2/5 bg-[#022c22] p-10 flex-col justify-start relative overflow-hidden">
+             <div class="absolute top-0 right-0 w-64 h-64 bg-emerald-500/20 rounded-full blur-3xl -mr-16 -mt-16 pointer-events-none"></div>
+             <div class="relative z-10 text-white h-full flex flex-col">
+                <div class="w-12 h-12 bg-white/10 backdrop-blur-md rounded-xl flex items-center justify-center shadow-sm mb-8"><span class="material-symbols-outlined text-emerald-400 text-2xl">verified</span></div>
+                <h3 class="text-3xl font-bold mb-2 tracking-tight">Free Health Consultation</h3>
+                <p class="text-emerald-400 font-bold text-sm mb-8 uppercase tracking-wider">15 mins • Free</p>
+                <ul class="space-y-6">
+                    <li class="flex items-start gap-4"><div class="w-8 h-8 rounded-full bg-emerald-500/20 flex items-center justify-center shrink-0"><span class="material-symbols-outlined text-emerald-400 text-lg">check</span></div><p class="text-emerald-100/80 text-sm font-medium leading-relaxed pt-1">15-minute health & lifestyle review</p></li>
+                    <li class="flex items-start gap-4"><div class="w-8 h-8 rounded-full bg-emerald-500/20 flex items-center justify-center shrink-0"><span class="material-symbols-outlined text-emerald-400 text-lg">check</span></div><p class="text-emerald-100/80 text-sm font-medium leading-relaxed pt-1">Understanding your weight & health challenges</p></li>
+                    <li class="flex items-start gap-4"><div class="w-8 h-8 rounded-full bg-emerald-500/20 flex items-center justify-center shrink-0"><span class="material-symbols-outlined text-emerald-400 text-lg">check</span></div><p class="text-emerald-100/80 text-sm font-medium leading-relaxed pt-1">Clear next steps for sustainable results</p></li>
+                </ul>
+             </div>
+        </div>
+
+        <div class="w-full md:w-3/5 p-6 md:p-10 bg-white relative max-h-[95vh] overflow-y-auto">
+            <button onclick="closeModals()" class="absolute top-6 right-6 text-slate-400 hover:text-slate-600 transition-colors z-20"><span class="material-symbols-outlined">close</span></button>
+            <div class="mb-6"><div class="inline-block px-3 py-1 rounded-md bg-[#022c22] text-white text-xs font-bold tracking-widest uppercase">15 Min Free Health Consultation</div></div>
+            
+            <form action="https://formspree.io/f/xrepjary" method="POST" onsubmit="handleEliteFormSubmit(event)" class="flex flex-col gap-6">
+                <div class="space-y-4">
+                    <p class="text-[10px] font-bold text-emerald-600 uppercase tracking-widest border-b border-emerald-100 pb-1">1. Contact Information</p>
+                    <div><label class="form-label">Full Name</label><input name="full_name" type="text" required placeholder="Enter your full name" class="form-input"></div>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        <div><label class="form-label">Phone/WhatsApp</label><input name="whatsapp" type="tel" required placeholder="+91 00000-00000" class="form-input"></div>
+                        <div><label class="form-label">Email Address</label><input name="email" type="email" required placeholder="name@email.com" class="form-input"></div>
+                    </div>
+                </div>
+                <div class="space-y-4">
+                    <p class="text-[10px] font-bold text-emerald-600 uppercase tracking-widest border-b border-emerald-100 pb-1">2. Your Goals</p>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        <div><label class="form-label">Primary Goal</label><select name="goal" required class="form-input"><option value="" disabled selected>Choose a goal</option><option>Sustainable Fatloss</option><option>Muscle gain/toning</option><option>Improve energy and lifestyle</option><option>General Fitness</option></select></div>
+                        <div><label class="form-label">Coaching Type (Optional)</label><select name="coaching_type" class="form-input"><option value="" selected>Choose environment</option><option>Home Workout</option><option>GYM Access</option><option>Either</option></select></div>
+                    </div>
+                    <div><label class="form-label">Biggest Challenge (Optional)</label><textarea name="challenge" placeholder="Describe what is holding you back..." class="form-input h-24 py-3 resize-none"></textarea></div>
+                </div>
+                <div class="space-y-4">
+                    <p class="text-[10px] font-bold text-emerald-600 uppercase tracking-widest border-b border-emerald-100 pb-1">3. Call Preference</p>
+                    <div><label class="form-label">Best Time for Call</label><select name="call_preference" required class="form-input"><option value="" disabled selected>Select a time slot</option><option>Morning (9AM - 12PM)</option><option>Afternoon (12PM - 5PM)</option><option>Evening (5PM - 9PM)</option></select></div>
+                </div>
+                <button type="submit" class="mt-2 w-full bg-[#022c22] hover:bg-emerald-900 text-white font-bold h-14 rounded-xl transition-all shadow-lg shadow-black/20 flex items-center justify-center gap-2"><span>Submit Application</span><span class="material-symbols-outlined text-sm">send</span></button>
+                <p class="text-center text-[10px] text-slate-400 mt-3 font-medium flex items-center justify-center gap-1"><span class="material-symbols-outlined text-xs text-emerald-500">lock</span> 100% Secure & Confidential</p>
+            </form>
+        </div>
+    </div>
+</div>
+
+<script>
+// 1. SCROLL SHADOW EFFECT
+const island = document.querySelector(".island");
+window.addEventListener("scroll", () => {
+    if (!island) return;
+    island.style.boxShadow = window.scrollY > 10 ?
+        "0 26px 60px rgba(0,0,0,0.28), 0 10px 30px rgba(0,0,0,0.16), inset 0 1px 0 rgba(255,255,255,0.45)" :
+        "0 18px 45px rgba(0,0,0,0.22), 0 6px 18px rgba(0,0,0,0.12), inset 0 1px 0 rgba(255,255,255,0.45)";
+});
+
+// 2. DISCOVERY FORM HANDLER
+async function handleDiscoveryFormSubmit(event) {
+    event.preventDefault();
+    const form = event.target;
+    const submitBtn = form.querySelector('button[type="submit"]');
+    const originalBtnText = submitBtn.innerHTML;
+
+    // UI Feedback
+    submitBtn.disabled = true;
+    submitBtn.innerHTML = "Submitting...";
+
+    const formData = new FormData(form);
+
+    try {
+        const response = await fetch("https://formspree.io/f/mkojypol", {
+            method: "POST",
+            body: formData,
+            headers: { 'Accept': 'application/json' }
+        });
+
+        if (response.ok) {
+            showSuccess('success-discovery', form);
+        } else {
+            alert("Oops! There was a problem submitting your form");
+        }
+    } catch (error) {
+        console.error("Formspree Error:", error);
+        alert("There was a problem submitting your form");
+    } finally {
+        submitBtn.disabled = false;
+        submitBtn.innerHTML = originalBtnText;
+    }
+}
+
+// 3. ELITE FORM HANDLER
+async function handleEliteFormSubmit(event) {
+    event.preventDefault();
+    const form = event.target;
+    const submitBtn = form.querySelector('button[type="submit"]');
+    const originalBtnText = submitBtn.innerHTML;
+    
+    // UI Feedback
+    submitBtn.disabled = true;
+    submitBtn.innerHTML = "Sending...";
+
+    const formData = new FormData(form);
+
+    try {
+        const response = await fetch("https://formspree.io/f/xrepjary", {
+            method: "POST",
+            body: formData,
+            headers: { 'Accept': 'application/json' }
+        });
+
+        if (response.ok) {
+            showSuccess('success-elite', form);
+        } else {
+            alert("Oops! There was a problem submitting your form");
+        }
+    } catch (error) {
+        console.error("Formspree Error:", error);
+        alert("There was a problem submitting your form");
+    } finally {
+        submitBtn.disabled = false;
+        submitBtn.innerHTML = originalBtnText;
+    }
+}
+
+function showSuccess(successId, form) {
+    const successOverlay = document.getElementById(successId);
+    if (successOverlay) {
+        successOverlay.classList.remove('hidden');
+        successOverlay.classList.add('flex');
+    }
+    form.reset();
+}
+
+// 4. MODAL LOGIC
+function closeModals() {
+    document.querySelectorAll('.modal-overlay').forEach(el => el.classList.add('hidden'));
+    document.querySelectorAll('[id^="success-"]').forEach(el => {
+        el.classList.add('hidden');
+        el.classList.remove('flex');
+    });
+}
+function openDiscoveryModal() { closeModals(); document.getElementById('modal-discovery').classList.remove('hidden'); }
+function openEliteModal() { closeModals(); document.getElementById('modal-elite').classList.remove('hidden'); }
+function openMobileMenu() { closeModals(); document.getElementById('mobile-menu').classList.remove('hidden'); }
+
+// 5. LOADER LOGIC
+function finishLoading() {
+    const wrapper = document.getElementById('loaderWrapper');
+    const innerCircle = document.getElementById('innerCircle');
+    const progressRing = document.getElementById('progressRing');
+    if (wrapper) wrapper.classList.add('pulse-stop'); 
+    if (innerCircle) innerCircle.classList.add('pop');
+    if (progressRing) progressRing.style.opacity = '0';
+    setTimeout(() => { createExplosion(); changeText(); }, 350);
+}
+
+function changeText() {
+    const mainTitle = document.getElementById('mainTitle');
+    const subTitle = document.getElementById('subTitle');
+    if (mainTitle) mainTitle.style.opacity = '0';
+    if (subTitle) subTitle.style.opacity = '0';
+    setTimeout(() => {
+        if (mainTitle) { mainTitle.innerText = "You're all set!"; mainTitle.classList.add('fade-in-text'); mainTitle.style.opacity = '1'; }
+        if (subTitle) { subTitle.innerText = "Welcome to the inner circle."; subTitle.classList.add('fade-in-text'); subTitle.style.opacity = '1'; }
+        setTimeout(() => {
+            const screen = document.getElementById('loading-screen');
+            const content = document.getElementById('website-content');
+            if (screen) screen.classList.add('fade-out');
+            if (content) content.classList.add('visible');
+        }, 1500);
+    }, 500);
+}
+
+function createExplosion() {
+    const container = document.getElementById('confettiContainer');
+    if (!container) return;
+    const colors = ['#14B478', '#1ED28A', '#109664', '#d1fae5', '#ffffff'];
+    for (let i = 0; i < 35; i++) {
+        const particle = document.createElement('div');
+        particle.classList.add('particle');
+        const angle = Math.random() * 360;
+        const distance = 80 + Math.random() * 60;
+        particle.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
+        particle.style.transform = `rotate(${angle}deg) translateY(0)`;
+        particle.animate([
+            { transform: `rotate(${angle}deg) translateY(0)`, opacity: 1 },
+            { transform: `rotate(${angle}deg) translateY(-${distance}px)`, opacity: 0 }
+        ], { duration: (0.6 + Math.random() * 0.4) * 1000, easing: 'cubic-bezier(0, .9, .57, 1)', fill: 'forwards' });
+        container.appendChild(particle);
+    }
+}
+
+// 6. START UP LOADER
+const progressRing = document.getElementById('progressRing');
+const circumference = 339.29;
+let startTime = null;
+function animateLoader(timestamp) {
+    if (!startTime) startTime = timestamp;
+    const runtime = timestamp - startTime;
+    const progress = Math.min(runtime / 1500, 1);
+    if (progressRing) progressRing.style.strokeDashoffset = circumference - (progress * circumference);
+    if (progress < 1) {
+        requestAnimationFrame(animateLoader);
+    } else { finishLoading(); }
+}
+requestAnimationFrame(animateLoader);
+
+// 7. SCROLL ANIMATIONS
+const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => { if (entry.isIntersecting) entry.target.classList.add('visible'); });
+}, { threshold: 0.2 });
+document.querySelectorAll('.method-step').forEach(step => observer.observe(step));
+
+// 8. COUNTER
+(function () {
+    const el = document.getElementById("count-500");
+    if (!el) return;
+    const target = 500;
+    const duration = 2200;
+    function animateCount() {
+        let start = null;
+        function step(timestamp) {
+            if (!start) start = timestamp;
+            const progress = Math.min((timestamp - start) / duration, 1);
+            const eased = 1 - Math.pow(1 - progress, 2.5);
+            el.textContent = Math.floor(eased * target);
+            if (progress < 1) requestAnimationFrame(step);
+        }
+        requestAnimationFrame(step);
+    }
+    const countObserver = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => { if (entry.isIntersecting) { el.textContent = "0"; animateCount(); } });
+    }, { threshold: 0.6 });
+    countObserver.observe(el);
+})();
+</script>
+
+
+
+</body></html>
